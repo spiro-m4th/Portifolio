@@ -1,0 +1,17 @@
+# Extensões de Sistema
+.DS_Store
+Thumbs.db
+
+# Pastas de dependências 
+node_modules/
+
+# Arquivos de log
+*.log
+
+# Pastas de IDEs
+.vscode/
+.idea/
+
+# Arquivos de cache e temporários
+.cache/
+dist/
