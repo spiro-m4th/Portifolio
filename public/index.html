@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portifólio - Página Inicial</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <div class="preloader">
+        <h1 class="counter"></h1>
+    </div>
+
+    <nav>
+        <a href="#hero" class="logo">
+            <h3>Meu Portifólio</h3>
+        </a>
+        <ul>
+            <li><a href="#trabalhos">Trabalhos</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+        </ul>
+    </nav>
+
+    <main class="hero" id="hero">
+        <div class="hero-content">
+            <h1>DESIGN <br> INTERATIVO</h1>
+            <p>Teste de User Xperience.</p>
+        </div>
+    </main>
+
+    <section id="trabalhos" class="content-section">
+        <div class="container">
+            <h2>Meus Trabalhos</h2>
+            <div class="grid">
+                <div class="card">Projeto 1</div>
+                <div class="card">Projeto 2</div>
+                <div class="card">Projeto 3</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="content-section">
+        <div class="container">
+            <h2>Sobre Mim</h2>
+            <p>Desenvolvedor, focado em criar soluções web modernas e eficientes para melhorar seu negócio.</p>
+        </div>
+    </section>
+
+    <div class="mascot-container">
+
+        <div class="chat-box" id="chatBox">
+            <div class="chat-header">
+                <span>Assistente IA</span>
+                <button onclick="toggleChat()">×</button>
+            </div>
+            <div class="chat-content">
+                <p>Olá! Eu sou o seu assistente de IA. Como posso ajudar?</p>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" placeholder="Digite sua mensagem...">
+                <button>➤</button>
+            </div>
+        </div>
+
+        <div class="mascot-wrapper" onclick="toggleChat()">
+            <img src="./assets/mascot-img.png" alt="Mascote IA" class="mascot-img">
+
+            <div class="eye eye-left">
+                <div class="pupil"></div>
+            </div>
+            <div class="eye eye-right">
+                <div class="pupil"></div>
+            </div>
+        </div>
+    </div>
+
+    <input type="text" id="chatInput" placeholder="Digite sua mensagem...">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="./js/script.js"></script>
+</body>

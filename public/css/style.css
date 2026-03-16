@@ -1,0 +1,366 @@
+:root {
+    --primary-color: #6078ba;
+    --secondary-color: #9aacda;
+    --bg-color: #f4f7fc;
+    --text-color: #2c3e50;
+    --accent-color: #ffffff;
+    --nav-bg: rgba(255, 255, 255, 0.85);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow: hidden;
+    /* Garantido que começa bloqueado */
+}
+
+/* ESTILO DO PRELOADER */
+
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: #1A1A1A;
+    color: #FFF;
+    z-index: 100;
+    /* Um acima do nav para cobrir tudo */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.counter {
+    font-size: 3rem;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    text-align: center;
+}
+
+/* ESTILO DO SITE (HERO) */
+
+.hero {
+    height: 100vh;
+    width: 100%;
+    padding: 0 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Centraliza conteúdo já que o nav saiu do flow */
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    z-index: 90;
+    background-color: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(96, 120, 186, 0.1);
+    transition: background 0.3s;
+    opacity: 0;
+    /* Começa invisível para o GSAP animar */
+}
+
+nav .logo {
+    text-decoration: none;
+    color: inherit;
+}
+
+nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: opacity 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--primary-color);
+    opacity: 1;
+}
+
+.hero-content h1 {
+    font-size: 6rem;
+    line-height: 1;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+/* SEÇÕES DE CONTEÚDO */
+
+.content-section {
+    min-height: 100vh;
+    padding: 100px 5%;
+    display: flex;
+    align-items: center;
+    background-color: #FFF;
+}
+
+#sobre {
+    background-color: var(--accent-color);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 90%; /* Garante um respiro nas laterais em telas menores */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Alinha o título "Meus Trabalhos" à esquerda do container */
+}
+
+.content-section h2 {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    width: 100%;
+    margin-top: 2rem;
+}
+
+.card {
+    width: 100%;
+    height: 400px;
+    background-color: var(--accent-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    border: 1px solid rgba(154, 172, 218, 0.3);
+    box-shadow: 0 4px 15px rgba(96, 120, 186, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(96, 120, 186, 0.2);
+}
+
+/* --- CONTAINER NO CANTO INFERIOR --- */
+.mascot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    align-items: flex-end;
+    /* Alinha o chat com o pé do robô */
+    gap: 15px;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+/* --- WRAPPER DO MASCOTE (Para segurar os olhos) --- */
+.mascot-wrapper {
+    position: relative;
+    /* Importante para os olhos absolutos */
+    width: 150px;
+    /* Tamanho do robô */
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.mascot-wrapper:hover {
+    transform: scale(1.05);
+    /* Efeito de "pop" ao passar o mouse */
+}
+
+.mascot-img {
+    width: 100%;
+    display: block;
+    /* Remove cliques na imagem para não atrapalhar */
+    pointer-events: none;
+    transform: translateY(34px)
+}
+
+/* --- OS OLHOS (A MÁGICA) --- */
+.eye {
+    position: absolute;
+    transform: translateX(7px);
+    width: 37px;
+    /* Ajuste conforme o tamanho do olho na imagem */
+    height: 37px;
+    /* Ajuste conforme o tamanho do olho na imagem */
+    border-radius: 40%;
+    background: transparent;
+    /* Fundo transparente */
+    overflow: hidden;
+    /* A pupila não sai do olho */
+
+}
+
+.eye-left {
+    top: 120px;
+    left: 17px;
+}
+
+.eye-right {
+    top: 120px;
+    left: 83px;
+}
+
+/* --- A PUPILA (O BRILHO AZUL) --- */
+.pupil {
+    width: 20px;
+    /* Tamanho da bolinha que mexe */
+    height: 18px;
+    background-color: #5c381b;
+    /* Ciano brilhante combinando com o robô */
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* Centraliza inicialmente */
+}
+
+/* --- CAIXA DE CHAT --- */
+.chat-box {
+    width: 280px;
+    background: rgba(44, 62, 80, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--primary-color);
+    border-radius: 15px;
+    padding: 15px;
+    color: white;
+    display: flex;
+    /* Mude para 'none' se quiser que comece fechado */
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+    /* Animação de entrada */
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* pointer-events handled by active class */
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- ÁREA DE CONTEÚDO DO CHAT --- */
+.chat-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 250px;
+    /* Limite de altura para scroll */
+    scrollbar-width: thin;
+    /* Firefox */
+    scrollbar-color: #555 transparent;
+}
+
+/* Custom Scrollbar Webkit */
+.chat-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-content::-webkit-scrollbar-thumb {
+    background-color: #555;
+    border-radius: 3px;
+}
+
+/* --- MENSAGENS --- */
+.message {
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    max-width: 80%;
+    word-wrap: break-word;
+    animation: fadeIn 0.3s ease;
+}
+
+.bot-message {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+}
+
+.user-message {
+    background-color: var(--primary-color);
+    color: #FFF;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Classe para mostrar o chat */
+.chat-box.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: all;
+}
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 5px;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 5px;
+}
+
+.chat-input-area input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.chat-input-area input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
